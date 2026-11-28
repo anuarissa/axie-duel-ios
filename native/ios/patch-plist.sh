@@ -13,6 +13,9 @@ plutil -replace UIStatusBarHidden -bool YES "$P"
 plutil -replace ITSAppUsesNonExemptEncryption -bool NO "$P"
 plutil -replace UIUserInterfaceStyle -string Dark "$P"
 plutil -replace UIRequiredDeviceCapabilities -json '["arm64"]' "$P"
+# C90 (28-nov) — own URL scheme axieduel:// so App Store In-App Events (and any link) can open the app. Apple requires a deep
+# link to submit an event; with no scheme or universal links the app could not be opened from one.
+plutil -replace CFBundleURLTypes -json '[{"CFBundleURLName":"com.axieduel.app","CFBundleURLSchemes":["axieduel"]}]' "$P"
 
 plutil -lint "$P"
 echo "Info.plist patched"
